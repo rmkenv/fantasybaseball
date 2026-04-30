@@ -9,9 +9,14 @@ from typing import Optional
 
 import requests
 
-from .http_utils import get_with_retry
-from .models import LeagueSettings, LineupSlot, Matchup, Player
-from .settings import settings
+try:
+    from .http_utils import get_with_retry
+    from .models import LeagueSettings, LineupSlot, Matchup, Player
+    from .settings import settings
+except ImportError:
+    from fantasy_optimizer.http_utils import get_with_retry
+    from fantasy_optimizer.models import LeagueSettings, LineupSlot, Matchup, Player
+    from fantasy_optimizer.settings import settings
 
 logger = logging.getLogger(__name__)
 

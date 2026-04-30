@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from .models import Player
+try:
+    from .models import Player
+except ImportError:
+    from fantasy_optimizer.models import Player
 
 # Normalized park factors (1.0 = league average)
 PARK_FACTORS: dict[str, float] = {

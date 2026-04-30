@@ -8,8 +8,12 @@ from typing import Optional
 
 from openai import OpenAI
 
-from .models import Matchup, OptimizedLineup, WaiverCandidate
-from .settings import settings
+try:
+    from .models import Matchup, OptimizedLineup, WaiverCandidate
+    from .settings import settings
+except ImportError:
+    from fantasy_optimizer.models import Matchup, OptimizedLineup, WaiverCandidate
+    from fantasy_optimizer.settings import settings
 
 logger = logging.getLogger(__name__)
 

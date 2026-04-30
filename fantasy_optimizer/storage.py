@@ -11,8 +11,12 @@ from typing import Optional
 
 import pandas as pd
 
-from .models import Matchup, OptimizedLineup, Player, WaiverCandidate
-from .settings import settings
+try:
+    from .models import Matchup, OptimizedLineup, Player, WaiverCandidate
+    from .settings import settings
+except ImportError:
+    from fantasy_optimizer.models import Matchup, OptimizedLineup, Player, WaiverCandidate
+    from fantasy_optimizer.settings import settings
 
 logger = logging.getLogger(__name__)
 

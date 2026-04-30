@@ -6,8 +6,12 @@ from typing import Optional
 
 import streamlit as st
 
-from .espn_client import ESPNClient
-from .models import LeagueSettings, Matchup, Player
+try:
+    from .espn_client import ESPNClient
+    from .models import LeagueSettings, Matchup, Player
+except ImportError:
+    from fantasy_optimizer.espn_client import ESPNClient
+    from fantasy_optimizer.models import LeagueSettings, Matchup, Player
 
 
 @st.cache_data(ttl=300)

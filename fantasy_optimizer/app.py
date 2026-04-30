@@ -3,20 +3,37 @@
 from __future__ import annotations
 
 import logging
+import sys
+import os
 from typing import Optional
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from .ai_analyst import AIAnalyst
-from .cache_utils import load_espn_bundle
-from .models import LeagueSettings, Matchup, OptimizedLineup, Player, WaiverCandidate
-from .optimizer import LineupOptimizer
-from .projections import enrich_projections
-from .settings import settings
-from .storage import SnapshotStore
-from .waivers import WaiverAnalyzer
+# Allow running as a top-level script (Streamlit Community Cloud) or as a package
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    # Running as a package (local dev: `streamlit run fantasy_optimizer/app.py`)
+    from .ai_analyst import AIAnalyst
+    from .cache_utils import load_espn_bundle
+    from .models import LeagueSettings, Matchup, OptimizedLineup, Player, WaiverCandidate
+    from .optimizer import LineupOptimizer
+    from .projections import enrich_projections
+    from .settings import settings
+    from .storage import SnapshotStore
+    from .waivers import WaiverAnalyzer
+except ImportError:
+    # Running as a plain script (Streamlit Community Cloud)
+    from fantasy_optimizer.ai_analyst import AIAnalyst
+    from fantasy_optimizer.cache_utils import load_espn_bundle
+    from fantasy_optimizer.models import LeagueSettings, Matchup, OptimizedLineup, Player, WaiverCandidate
+    from fantasy_optimizer.optimizer import LineupOptimizer
+    from fantasy_optimizer.projections import enrich_projections
+    from fantasy_optimizer.settings import settings
+    from fantasy_optimizer.storage import SnapshotStore
+    from fantasy_optimizer.waivers import WaiverAnalyzer
 
 logging.basicConfig(level=settings.LOG_LEVEL)
 logger = logging.getLogger(__name__)

@@ -5,7 +5,10 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from .models import Player, WaiverCandidate
+try:
+    from .models import Player, WaiverCandidate
+except ImportError:
+    from fantasy_optimizer.models import Player, WaiverCandidate
 
 logger = logging.getLogger(__name__)
 

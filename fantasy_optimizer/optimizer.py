@@ -7,7 +7,10 @@ from typing import Optional
 
 import pulp  # type: ignore
 
-from .models import LineupSlot, OptimizedLineup, Player
+try:
+    from .models import LineupSlot, OptimizedLineup, Player
+except ImportError:
+    from fantasy_optimizer.models import LineupSlot, OptimizedLineup, Player
 
 logger = logging.getLogger(__name__)
 
