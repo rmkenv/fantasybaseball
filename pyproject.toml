@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "fantasy_optimizer"
+version = "0.1.0"
+description = "ESPN Fantasy Baseball Lineup Optimizer with AI Analysis"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.1",
+    "pulp>=2.7.0",
+    "pandas>=2.2.0",
+    "streamlit>=1.35.0",
+    "plotly>=5.22.0",
+    "openai>=1.30.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fantasy_optimizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
