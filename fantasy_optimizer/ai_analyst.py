@@ -1,4 +1,4 @@
-"""AI-powered analysis via Ollama Cloud (OpenAI-compatible API)."""
+"""AI-powered analysis via Ollama Cloud API."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import logging
 from typing import Optional
 
-from openai import OpenAI
+import ollama
 
 try:
     from .models import Matchup, OptimizedLineup, WaiverCandidate
@@ -23,24 +23,23 @@ SYSTEM_PROMPT = (
 )
 
 
-def _get_client() -> OpenAI:
-    return OpenAI(
-        base_url=settings.OLLAMA_BASE_URL,
-        api_key=settings.OLLAMA_API_KEY,
+def _get_client() -> ollama.Client:
+    return ollama.Client(
+        host=settings.OLLAMA_BASE_URL,
+        headers={"Authorization": f"Bearer {settings.OLLAMA_API_KEY}"},
     )
 
 
 def _chat(prompt: str) -> str:
     client = _get_client()
-    response = client.chat.completions.create(
+    response = client.chat(
         model=settings.OLLAMA_MODEL,
-        max_tokens=1000,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
     )
-    return response.choices[0].message.content or ""
+    return response["message"]["content"]
 
 
 class AIAnalyst:
@@ -51,7 +50,6 @@ class AIAnalyst:
         lineup: OptimizedLineup,
         matchup: Optional[Matchup] = None,
     ) -> str:
-        """Generate lineup explanation with key start/sit calls and risks."""
         slot_data = [
             {
                 "slot": label,
@@ -65,7 +63,7 @@ class AIAnalyst:
             for label, p in sorted(lineup.slots.items())
         ]
         prompt_parts = [
-            f"Here is my optimized fantasy baseball lineup for this scoring period:",
+            "Here is my optimized fantasy baseball lineup for this scoring period:",
             f"Total projected points: {lineup.total_proj:.1f}",
             f"Lineup:\n{json.dumps(slot_data, indent=2)}",
         ]
@@ -84,7 +82,6 @@ class AIAnalyst:
         candidates: list[WaiverCandidate],
         top_n: int = 5,
     ) -> str:
-        """Generate waiver wire recommendations ranked by urgency."""
         top = candidates[:top_n]
         waiver_data = [
             {
@@ -110,7 +107,6 @@ class AIAnalyst:
         waivers: list[WaiverCandidate],
         matchup: Optional[Matchup] = None,
     ) -> str:
-        """Generate a concise weekly brief in markdown."""
         top3 = waivers[:3]
         waiver_summary = [
             f"- Add {c.player.name}, drop {c.replaces.name if c.replaces else 'N/A'} "
